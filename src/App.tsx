@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Moon, Sun, Copy, RotateCcw, Calculator } from 'lucide-react';
 import { useTheme } from './context/ThemeContext';
 import { InputSection } from './components/InputSection';
@@ -8,6 +8,13 @@ import { EmiScheduleTable } from './components/EmiScheduleTable';
 import { Footer } from './components/Footer';
 import { useEmiCalculator, DEFAULT_PRINCIPAL, DEFAULT_RATE, DEFAULT_TENURE } from './hooks/useEmiCalculator';
 
+/**
+ * Main Application Component
+ * 
+ * Orchestrates the overall layout, ThemeContext wrapper, and integrates all 
+ * individual UI sections (Input, Results, Chart, Schedule). 
+ * Consumes the `useEmiCalculator` custom hook to inject financial logic globally.
+ */
 function App() {
   const { theme, toggleTheme } = useTheme();
 

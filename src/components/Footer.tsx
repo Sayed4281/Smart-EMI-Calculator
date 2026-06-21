@@ -1,3 +1,9 @@
+/**
+ * Global Footer Component
+ * 
+ * Displays the developer attribution and portfolio link at the bottom of the app.
+ * Utilizes Tailwind styling to adapt to both light and dark themes.
+ */
 export function Footer() {
   return (
     <footer className="w-full mt-12 mb-8 glass-panel rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center gap-2 text-center text-slate-600 dark:text-slate-400 text-sm">

@@ -9,6 +9,16 @@ interface InputSectionProps {
   setTenureType: (val: 'years' | 'months') => void;
 }
 
+/**
+ * Input Section Component
+ * 
+ * Renders the interactive controls for the EMI Calculator.
+ * - Features dual-input syncing (range sliders tightly coupled with numeric inputs).
+ * - Enforces visual form validation (red borders/text) for negative or zero inputs.
+ * - Fully accessible with `htmlFor` explicitly linked to `id` tags.
+ * 
+ * @param props State values and their corresponding setter functions.
+ */
 export function InputSection({
   principal, setPrincipal,
   rate, setRate,

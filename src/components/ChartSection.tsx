@@ -9,6 +9,15 @@ interface ChartSectionProps {
   totalInterest: number;
 }
 
+/**
+ * Chart Section Component
+ * 
+ * Provides a visual breakdown of the loan using `react-chartjs-2`.
+ * - Renders a Doughnut chart comparing the Principal vs Total Interest.
+ * - Dynamically scales font colors and borders to match light/dark themes.
+ * 
+ * @param props Contains `principal` and `totalInterest` values.
+ */
 export function ChartSection({ principal, totalInterest }: ChartSectionProps) {
   const { theme } = useTheme();
   

@@ -1,4 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+
+/**
+ * Custom hook that manages the EMI Calculator state and financial logic.
+ * 
+ * Features:
+ * - Lazy-initializes state from `localStorage` to preserve user data.
+ * - Automatically calculates EMI, Total Interest, and Total Payment as derived state (`useMemo`).
+ * - Persists all user inputs back to `localStorage` automatically.
+ * - Gracefully handles edge cases like 0% interest rates.
+ * 
+ * @returns Object containing all calculator states and their corresponding dispatchers.
+ */
 
 export const DEFAULT_PRINCIPAL = 500000;
 export const DEFAULT_RATE = 8.5;
@@ -10,16 +22,19 @@ export function useEmiCalculator() {
   const [tenure, setTenure] = useState<number>(() => Number(localStorage.getItem('emi_tenure')) || DEFAULT_TENURE);
   const [tenureType, setTenureType] = useState<'years' | 'months'>(() => (localStorage.getItem('emi_tenureType') as 'years' | 'months') || 'years');
 
-  const [emi, setEmi] = useState<number>(0);
-  const [totalInterest, setTotalInterest] = useState<number>(0);
-  const [totalPayment, setTotalPayment] = useState<number>(0);
+  useEffect(() => {
+    localStorage.setItem('emi_principal', String(principal));
+    localStorage.setItem('emi_rate', String(rate));
+    localStorage.setItem('emi_tenure', String(tenure));
+    localStorage.setItem('emi_tenureType', tenureType);
+  }, [principal, rate, tenure, tenureType]);
 
-  const calculateEMI = () => {
+  const { emi, totalInterest, totalPayment } = useMemo(() => {
     if (principal > 0 && rate >= 0 && tenure > 0) {
       const monthlyRate = rate / 12 / 100;
       const totalMonths = tenureType === 'years' ? tenure * 12 : tenure;
       
-      let calculatedEmi = 0;
+      let calculatedEmi;
       if (monthlyRate === 0) {
         calculatedEmi = principal / totalMonths;
       } else {
@@ -32,23 +47,12 @@ export function useEmiCalculator() {
       const totalPaymentVal = roundedEmi * totalMonths;
       const totalInterestVal = totalPaymentVal - principal;
 
-      setEmi(roundedEmi);
-      setTotalPayment(totalPaymentVal);
-      setTotalInterest(totalInterestVal);
-    } else {
-      setEmi(0);
-      setTotalPayment(0);
-      setTotalInterest(0);
+      return { emi: roundedEmi, totalPayment: totalPaymentVal, totalInterest: totalInterestVal };
     }
-  };
-
-  useEffect(() => {
-    localStorage.setItem('emi_principal', String(principal));
-    localStorage.setItem('emi_rate', String(rate));
-    localStorage.setItem('emi_tenure', String(tenure));
-    localStorage.setItem('emi_tenureType', tenureType);
-    calculateEMI();
+    return { emi: 0, totalPayment: 0, totalInterest: 0 };
   }, [principal, rate, tenure, tenureType]);
+
+
 
   return {
     principal, setPrincipal,

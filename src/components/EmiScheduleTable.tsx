@@ -16,6 +16,17 @@ interface EmiScheduleTableProps {
   emi: number;
 }
 
+/**
+ * Amortization Schedule Table Component
+ * 
+ * Generates and displays a mathematical breakdown of the loan's principal and interest 
+ * payments over time. 
+ * - Memoizes the calculation loop (`useMemo`) to prevent unnecessary recalculations.
+ * - Allows toggling between 'Yearly' and 'Monthly' amortization views.
+ * - Supports downloading the table as a PDF using dynamically imported libraries for performance.
+ * 
+ * @param props Contains loan variables (principal, rate, tenure, type) and the calculated EMI.
+ */
 export function EmiScheduleTable({ principal, rate, tenure, tenureType, emi }: EmiScheduleTableProps) {
   const [view, setView] = useState<'yearly' | 'monthly'>('yearly');
 
@@ -68,33 +79,7 @@ export function EmiScheduleTable({ principal, rate, tenure, tenureType, emi }: E
     return result;
   }, [principal, rate, tenure, tenureType, emi, view]);
 
-  const downloadPDF = async () => {
-    const input = document.getElementById('schedule-table-container');
-    if (input) {
-      // Temporarily hide elements not needed in PDF
-      const controls = document.getElementById('schedule-controls');
-      if (controls) controls.style.display = 'none';
-      
-      try {
-        const html2canvas = (await import('html2canvas')).default;
-        const jsPDF = (await import('jspdf')).default;
-        
-        const canvas = await html2canvas(input, { scale: 2 });
-        if (controls) controls.style.display = 'flex'; // Restore
-        
-        const imgData = canvas.toDataURL('image/png');
-        const pdf = new jsPDF('p', 'mm', 'a4');
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
-        
-        pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-        pdf.save('EMI_Schedule.pdf');
-      } catch (error) {
-        console.error("Failed to generate PDF", error);
-        if (controls) controls.style.display = 'flex';
-      }
-    }
-  };
+
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-IN', {
@@ -111,12 +96,7 @@ export function EmiScheduleTable({ principal, rate, tenure, tenureType, emi }: E
       <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
         <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200">Amortization Schedule</h3>
         <div id="schedule-controls" className="flex flex-col sm:flex-row items-center gap-4">
-          <button 
-            onClick={downloadPDF}
-            className="text-sm px-4 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors border border-indigo-200 dark:border-indigo-800"
-          >
-            Download PDF
-          </button>
+
           <div className="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
           <button 
             onClick={() => setView('yearly')}

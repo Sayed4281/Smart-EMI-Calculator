@@ -10,6 +10,15 @@ interface ResultsSectionProps {
   tenureType: 'years' | 'months';
 }
 
+/**
+ * Results Section Component
+ * 
+ * Displays the core calculated financial metrics in elevated cards.
+ * - Utilizes `framer-motion` to smoothly animate the cards into view.
+ * - Formats all numbers strictly as Indian Rupees (INR) using `Intl.NumberFormat`.
+ * 
+ * @param props Contains the final calculated `emi`, `totalInterest`, and `totalPayment`.
+ */
 export function ResultsSection({ emi, totalInterest, totalPayment, principal, rate, tenure, tenureType }: ResultsSectionProps) {
   
   const formatCurrency = (amount: number) => {

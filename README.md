@@ -6,10 +6,8 @@ A premium, modern, and highly-optimized Loan/EMI Calculator built with React, Ty
 
 - **Interactive UI/UX**: Dual-input syncing (range sliders + numeric inputs) for a seamless user experience.
 - **Advanced Architecture**: Logic is abstracted into a clean, reusable `useEmiCalculator.ts` custom hook.
-- **Dynamic Performance**: Uses asynchronous dynamic imports for heavy dependencies (`jspdf`, `html2canvas`) to guarantee a lightweight initial bundle size.
 - **Data Persistence**: Form state is lazily initialized and automatically preserved via `localStorage`.
 - **Amortization Schedule**: Generates a complete mathematical breakdown of the loan, toggleable between Yearly and Monthly views.
-- **PDF Export**: Users can instantly download their generated amortization schedule as a styled PDF.
 - **Data Visualization**: Implements `Chart.js` for an intuitive doughnut chart breakdown of Principal vs. Interest.
 - **Dark/Light Mode**: Full custom theme support adhering to WCAG accessibility contrast standards.
 - **Fluid Animations**: Uses `framer-motion` for smooth, staggered UI transitions.
@@ -22,7 +20,6 @@ A premium, modern, and highly-optimized Loan/EMI Calculator built with React, Ty
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
 - **Data Visualization**: [Chart.js](https://www.chartjs.org/) + `react-chartjs-2`
-- **PDF Generation**: `jspdf` + `html2canvas` (Code-split / Lazy Loaded)
 - **Icons**: [Lucide React](https://lucide.dev/)
 
 ## 🏗️ Local Development
@@ -50,9 +47,6 @@ A premium, modern, and highly-optimized Loan/EMI Calculator built with React, Ty
    ```
 
 ## 🧠 Architectural Highlights
-
-### Bundle Optimization
-To ensure maximum performance and maintain a high Core Web Vitals score, the PDF generation libraries (`jspdf` and `html2canvas`) are strictly code-split. They are dynamically imported *only* when the user clicks the "Download PDF" button. This prevents the browser from processing hundreds of kilobytes of unnecessary JavaScript during the initial page load.
 
 ### State Management & Separation of Concerns
 Application state is managed via a dedicated custom hook (`useEmiCalculator`), strictly separating the complex business/mathematical logic from the presentation layer. Furthermore, lazy initialization (`useState(() => localStorage...)`) prevents unnecessary `localStorage` parsing on every render cycle.

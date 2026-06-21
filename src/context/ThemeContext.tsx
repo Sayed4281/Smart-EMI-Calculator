@@ -1,6 +1,15 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 
+/**
+ * Theme Context Provider
+ * 
+ * Manages the global dark/light mode state for the application.
+ * - Persists the user's theme preference to `localStorage`.
+ * - Automatically updates the 'dark' class on the HTML document root.
+ * - Falls back to system `prefers-color-scheme` if no local preference exists.
+ */
+
 type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
@@ -38,6 +47,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (context === undefined) {
